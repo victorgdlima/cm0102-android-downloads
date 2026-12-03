@@ -1,0 +1,13 @@
+{
+ "formato": 1,
+ "correcoes": [
+  {
+   "id": "regen-salto-das",
+   "nome": "Geração de jogadores (CLZ, Reborn, GS)",
+   "nota": "Rotina nova de geração de jogadores dos patches sobre o 3.9.68 (0x602a10 no CLZ V6.1): sem jogador de referência, o 'jmp' cai no byte 0x2F (das) no meio de 'mov [edi+ebp],dl'. No PC o das não muda nada; no emulador o eax vira 0x9B e o laço lê [0+ebp]. eb 12 -> eb 13 pula o das, como no PC. Flip5, save do Luiz, saída da Copinha (02/12/2026).",
+   "exe_versao": "3.9.68",
+   "busca": "6a 01 58 eb 12 6a 05 e8 ?? ?? ?? ?? 40 8a 14 2e 38 14 2f 7f 03 88 14 2f",
+   "troca": "?? ?? ?? ?? 13"
+  }
+ ]
+}
